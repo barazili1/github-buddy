@@ -39,7 +39,7 @@ function boardFromServer(data: any): PredictionResult | null {
     }
     const good = cells.map((v, i) => (v ? i : -1)).filter((i) => i !== -1);
     if (!good.length) return null;
-    path.push(good[Math.floor(Math.random() * good.length)]);
+    path.push(good[Math.floor(Math.random() * good.length)] ?? 0);
     gridData.push(cells);
   }
 
@@ -75,7 +75,7 @@ function generatePredictionBoard(): PredictionResult {
     const bad = new Set(cols.slice(0, BAD_PER_ROW[r]));
     const cells = [0, 1, 2, 3, 4].map((c) => !bad.has(c));
     const good = cells.map((v, i) => (v ? i : -1)).filter((i) => i !== -1);
-    path.push(good[Math.floor(Math.random() * good.length)]);
+    path.push(good[Math.floor(Math.random() * good.length)] ?? 0);
     gridData.push(cells);
   }
 

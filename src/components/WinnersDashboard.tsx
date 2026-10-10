@@ -12,7 +12,7 @@ const maskId = (raw: string) => `${raw.slice(0, 2)}*******${raw.slice(-2)}`;
 
 const makeWinner = (): Winner => {
   const raw = String(Math.floor(1000000000 + Math.random() * 8999999999));
-  const bet = [10, 20, 25, 50, 75, 100, 150, 200, 250, 500][Math.floor(Math.random() * 10)];
+  const bet = [10, 20, 25, 50, 75, 100, 150, 200, 250, 500][Math.floor(Math.random() * 10)]!;
   const mult = 1.8 + Math.random() * 8;
   return {
     id: `${Date.now()}-${Math.random()}`,
