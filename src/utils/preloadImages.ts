@@ -1,48 +1,29 @@
 import { PLATFORMS } from './platforms';
 
-// Local bundled assets
+// Preload the same hosted image URLs used by the screens.
 import dbbetLogo from '../assets/dbbet-logo.jpg.asset.json';
-import logoApple from '../assets/logo-apple.png';
-import logoCrash from '../assets/logo-crash.png';
-import condInstall from '../assets/cond-install.png';
-import condPromo from '../assets/cond-promo.png';
-import condDeposit from '../assets/cond-deposit.png';
-import condTelegram from '../assets/cond-telegram.png';
-import condVerify from '../assets/cond-verify.png';
-import neonInstall from '../assets/neon-install.png';
-import neonPromo from '../assets/neon-promo.png';
-import neonDeposit from '../assets/neon-deposit.png';
-import neonTelegram from '../assets/neon-telegram.png';
-import neonVerify from '../assets/neon-verify.png';
+import logoApple from '../assets/logo-apple.png.asset.json';
+import logoCrash from '../assets/logo-crash.png.asset.json';
+import neonPromo from '../assets/neon-promo.png.asset.json';
+import neonDeposit from '../assets/neon-deposit.png.asset.json';
+import neonTelegram from '../assets/neon-telegram.png.asset.json';
+import neonVerify from '../assets/neon-verify.png.asset.json';
+import appleGood from '../assets/apple-good.png.asset.json';
+import appleBad from '../assets/apple-bad.png.asset.json';
 
-import appleGood from '../assets/apple-good.png';
-import appleBad from '../assets/apple-bad.png';
+export const REMOTE_IMAGES: string[] = [appleGood.url, appleBad.url];
 
-export const REMOTE_IMAGES: string[] = [
-  'https://logo12.gamer.gd/cvb.png',
-  appleGood,
-  appleBad,
-];
-
-export const ALL_IMAGES: string[] = [
+export const ALL_IMAGES: string[] = [...new Set([
   dbbetLogo.url,
-  logoApple,
-  logoCrash,
-  condInstall,
-  condPromo,
-  condDeposit,
-  condTelegram,
-  condVerify,
-  neonInstall,
-  neonPromo,
-  neonDeposit,
-  neonTelegram,
-  neonVerify,
+  logoApple.url,
+  logoCrash.url,
+  neonPromo.url,
+  neonDeposit.url,
+  neonTelegram.url,
+  neonVerify.url,
   ...REMOTE_IMAGES,
-  ...Object.values(PLATFORMS)
-    .map((p) => p.img)
-    .filter(Boolean),
-];
+  ...Object.values(PLATFORMS).map((platform) => platform.img),
+])];
 
 // Keep strong references so the browser never evicts the decoded images.
 const cache: HTMLImageElement[] = [];

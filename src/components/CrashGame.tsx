@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, Users, RotateCcw, Play, History, Snowflake } from 'lucide-react';
 import { Platform } from '../types';
 import { getPlatform } from '../utils/platforms';
-import crashLogo from '../assets/logo-crash.png';
+import crashLogo from '../assets/logo-crash.png.asset.json';
 
 const MotionDiv = motion.div as any;
 
@@ -120,7 +120,7 @@ export const CrashGame: React.FC<CrashGameProps> = ({ onBack, userId, platform }
         {/* Title */}
         <div className="mt-7 flex flex-col items-center text-center">
           <img
-            src={crashLogo}
+            src={crashLogo.url}
             alt="Crash"
             loading="lazy"
             width={512}

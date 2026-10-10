@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-const CELL_IMG = 'https://logo12.gamer.gd/cvb.png';
-import GOOD_IMG from '../assets/apple-good.png';
-import BAD_IMG from '../assets/apple-bad.png';
+import GOOD_IMG from '../assets/apple-good.png.asset.json';
+import BAD_IMG from '../assets/apple-bad.png.asset.json';
 
 
 import { translations } from '../translations';
@@ -109,7 +108,7 @@ export const Grid: React.FC<GridProps> = ({
                     className="absolute inset-0 flex items-center justify-center overflow-hidden rounded-full p-1"
                   >
                     <img
-                      src={isGoodApple ? GOOD_IMG : BAD_IMG}
+                      src={isGoodApple ? GOOD_IMG.url : BAD_IMG.url}
                       alt={isGoodApple ? 'safe' : 'bad'}
                       className={`h-full w-full object-contain rounded-full transition-transform ${
                         isGoodApple

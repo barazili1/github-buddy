@@ -4,7 +4,7 @@ import { playSound } from '../services/audio';
 import { GameState, PredictionResult, AccessKey, Language, Platform } from '../types';
 import { ArrowLeft, Zap, RotateCcw, Send, Users, Snowflake } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import appleLogo from '../assets/logo-apple.png';
+import appleLogo from '../assets/logo-apple.png.asset.json';
 
 const MotionDiv = motion.div as any;
 
@@ -223,7 +223,7 @@ export const AppleGame: React.FC<AppleGameProps> = ({ onBack, language, userId }
           <div className="relative flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-2 border-[rgba(59,130,246,0.5)] bg-black overflow-hidden shadow-[0_0_20px_rgba(59,130,246,0.35)]">
             <div className="absolute inset-0 rounded-full bg-[rgba(59,130,246,0.15)] blur-md" />
             <img
-              src={appleLogo}
+              src={appleLogo.url}
               alt={language === 'ar' ? 'تفاحة الحظ' : 'Apple'}
               loading="lazy"
               width={512}

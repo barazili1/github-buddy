@@ -21,14 +21,13 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Language, Platform, SelectedGame } from '../types';
 import { getPlatform, getPromoCode } from '../utils/platforms';
 import { audioManager } from '../utils/audioManager';
-import condInstall from '../assets/neon-install.png';
-import condTelegram from '../assets/neon-telegram.png';
-import condPromo from '../assets/neon-promo.png';
-import condDeposit from '../assets/neon-deposit.png';
-import condVerify from '../assets/neon-verify.png';
+import condTelegram from '../assets/neon-telegram.png.asset.json';
+import condPromo from '../assets/neon-promo.png.asset.json';
+import condDeposit from '../assets/neon-deposit.png.asset.json';
+import condVerify from '../assets/neon-verify.png.asset.json';
 import dbbetLogo from '../assets/dbbet-logo.jpg.asset.json';
-import appleLogo from '../assets/logo-apple.png';
-import crashLogo from '../assets/logo-crash.png';
+import appleLogo from '../assets/logo-apple.png.asset.json';
+import crashLogo from '../assets/logo-crash.png.asset.json';
 import { Button } from './ui/button';
 
 const MotionDiv = motion.div as any;
@@ -216,8 +215,8 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onComplete, selectedGame, o
           <h2 className="mb-3 text-base font-black">اختر اللعبة</h2>
           <div className="grid grid-cols-2 gap-3" role="group" aria-label="الألعاب">
             {([
-              { id: 'crash', title: 'الطيارة', image: crashLogo },
-              { id: 'apple', title: 'التفاحة', image: appleLogo },
+              { id: 'crash', title: 'الطيارة', image: crashLogo.url },
+              { id: 'apple', title: 'التفاحة', image: appleLogo.url },
             ] as const).map((game) => (
               <Button
                 key={game.id}
@@ -277,7 +276,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onComplete, selectedGame, o
             label="الشرط الثاني"
             title="الاشتراك في قناة التلجرام"
             icon={Send}
-            image={condTelegram}
+            image={condTelegram.url}
           >
             <div className="flex flex-col gap-4">
               <p className={`text-xs sm:text-sm text-white/70 leading-relaxed p-4 ${panel}`}>
@@ -303,7 +302,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onComplete, selectedGame, o
             label="الشرط الثالث"
             title={t.registration || 'التسجيل بالبروموكود'}
             icon={Lock}
-            image={condPromo}
+            image={condPromo.url}
           >
             <div className="flex flex-col gap-4">
               <p className={`text-xs sm:text-sm text-white/70 leading-relaxed p-4 ${panel}`}>
@@ -354,7 +353,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onComplete, selectedGame, o
             label="الشرط الرابع"
             title={t.activation_deposit || 'إيداع التفعيل الأول'}
             icon={CreditCard}
-            image={condDeposit}
+            image={condDeposit.url}
           >
             <div className="flex flex-col gap-4">
               <p className={`text-xs sm:text-sm text-white/70 leading-relaxed p-4 ${panel}`}>
@@ -391,7 +390,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onComplete, selectedGame, o
             label="الشرط الخامس والأخير"
             title={t.verify_account || 'تأكيد ومعرفة ID الحساب'}
             icon={Fingerprint}
-            image={condVerify}
+            image={condVerify.url}
           >
             <div className="flex flex-col gap-4">
               <p className={`text-xs sm:text-sm text-white/70 leading-relaxed p-4 ${panel}`}>
