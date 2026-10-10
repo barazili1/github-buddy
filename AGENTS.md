@@ -12,4 +12,4 @@
 - Keep the game selection state in App and pass it to conditions; derive promo codes and destination views from shared helpers so registration and launch stay synchronized.
 - Use one platform configuration and a shared logo asset pointer for site branding and registration; this avoids inconsistent identity across screens.
 
-- Serve screen images through Lovable asset pointers and preload those same URLs; hosted media stays consistent across preview and deployment.
+- Bundle screen images as local files exported from one images module and preload those same URLs; the site is also deployed outside Lovable (Vercel), where Lovable asset URLs do not resolve.
