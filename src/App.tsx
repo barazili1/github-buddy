@@ -1,22 +1,20 @@
 import React, { useState, useEffect } from 'react';
-import { Globe, ArrowLeft } from 'lucide-react';
 import SplashScreen from './components/SplashScreen';
-import PlatformSelection from './components/PlatformSelection';
 import { AppleGame } from './components/AppleGame';
 import SettingsView from './components/SettingsView';
-import GameSelection from './components/GameSelection';
 import CrashGame from './components/CrashGame';
 import ParticleBackground from './components/ParticleBackground';
 import { ViewState, Platform, AccessKey, SelectedGame } from './types';
 import { translations, Language } from './utils/translations';
 import { audioManager } from './utils/audioManager';
-import { getPlatform } from './utils/platforms';
+import { getPlatform, getGameView } from './utils/platforms';
 
 const App: React.FC = () => {
   const [view, setView] = useState<ViewState>('splash');
   const [lang, setLang] = useState<Language>('ar');
   const [userId, setUserId] = useState<string>('');
-  const [selectedPlatform, setSelectedPlatform] = useState<Platform>('linebet_v1');
+  const selectedPlatform: Platform = 'dbbet';
+  const [selectedGame, setSelectedGame] = useState<SelectedGame>('apple');
   const [isLangMenuOpen, setIsLangMenuOpen] = useState(false);
   const [accessKeyData, setAccessKeyData] = useState<AccessKey | null>(null);
 
@@ -27,7 +25,7 @@ const App: React.FC = () => {
     const newT: any = {};
     for (const key in obj) {
       if (typeof obj[key] === 'string') {
-        newT[key] = obj[key].replace(/1xBet|Linebet|WINWIN|GOOBET/gi, platformName);
+        newT[key] = obj[key].replace(/1xBet|Linebet|WINWIN|GOOBET|DBBET/gi, platformName);
       } else {
         newT[key] = obj[key];
       }
@@ -55,38 +53,18 @@ const App: React.FC = () => {
   }, []);
 
   const handleSplashComplete = () => {
-    setView('platform_selection');
-  };
-
-  const handlePlatformSelect = (p: Platform) => {
-    setSelectedPlatform(p);
     setView('settings');
   };
 
   const handleConditionsSubmit = (id: string) => {
     setUserId(id);
     setAccessKeyData({ key: id, expiresAt: Date.now() + 86400000 });
-    setView('game_selection');
-  };
-
-  const handleSelectGame = (game: SelectedGame) => {
-    audioManager.playClick();
-    if (game === 'apple') {
-      setView('apple_game');
-    } else {
-      setView('crash_game');
-    }
+    setView(getGameView(selectedGame));
   };
 
   const handleBack = () => {
     audioManager.playClick();
-    if (view === 'apple_game' || view === 'crash_game' || view === 'info') {
-      setView('game_selection');
-    } else if (view === 'game_selection') {
-      setView('settings');
-    } else if (view === 'settings') {
-      setView('platform_selection');
-    }
+    setView('settings');
   };
   
   const toggleLanguage = (l: Language) => {
@@ -97,28 +75,15 @@ const App: React.FC = () => {
 
   const renderContent = () => {
     switch (view) {
-      case 'platform_selection':
-        return <PlatformSelection onSelect={handlePlatformSelect} t={t} />;
-
       case 'settings':
         return (
           <SettingsView 
             onComplete={handleConditionsSubmit} 
-            onBack={handleBack}
+            selectedGame={selectedGame}
+            onSelectGame={setSelectedGame}
             lang={lang} 
             t={t} 
             platform={selectedPlatform} 
-          />
-        );
-
-      case 'game_selection':
-        return (
-          <GameSelection 
-            onSelectGame={handleSelectGame}
-            onBack={handleBack}
-            userId={userId}
-            platform={selectedPlatform}
-            t={t}
           />
         );
 

@@ -1,7 +1,7 @@
 import { PLATFORMS } from './platforms';
 
 // Local bundled assets
-import eagleLogo from '../assets/eagle-logo.png';
+import dbbetLogo from '../assets/dbbet-logo.jpg.asset.json';
 import logoApple from '../assets/logo-apple.png';
 import logoCrash from '../assets/logo-crash.png';
 import condInstall from '../assets/cond-install.png';
@@ -25,7 +25,7 @@ export const REMOTE_IMAGES: string[] = [
 ];
 
 export const ALL_IMAGES: string[] = [
-  eagleLogo,
+  dbbetLogo.url,
   logoApple,
   logoCrash,
   condInstall,

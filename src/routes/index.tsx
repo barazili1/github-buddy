@@ -4,17 +4,17 @@ import App from "../App";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "EAGLE VIP | Advanced Analytics" },
+      { title: "DBbet script | Apple & Crash" },
       {
         name: "description",
         content:
-          "EAGLE VIP analytics terminal for Apple and Crash game predictions with real-time signal grids.",
+          "DBbet script analytics terminal for Apple and Crash game predictions with real-time signal grids.",
       },
-      { property: "og:title", content: "EAGLE VIP | Advanced Analytics" },
+      { property: "og:title", content: "DBbet script | Apple & Crash" },
       {
         property: "og:description",
         content:
-          "EAGLE VIP analytics terminal for Apple and Crash game predictions with real-time signal grids.",
+          "DBbet script analytics terminal for Apple and Crash game predictions with real-time signal grids.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
