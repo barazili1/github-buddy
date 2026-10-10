@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, Users, RotateCcw, Play, History, Snowflake } from 'lucide-react';
 import { Platform } from '../types';
 import { getPlatform } from '../utils/platforms';
-import crashLogo from '../assets/logo-crash.png.asset.json';
+import { logoCrashImg as crashLogo } from '../utils/images';
 
 const MotionDiv = motion.div as any;
 

@@ -1,15 +1,15 @@
 import { PLATFORMS } from './platforms';
 
 // Preload the same hosted image URLs used by the screens.
-import dbbetLogo from '../assets/dbbet-logo.jpg.asset.json';
-import logoApple from '../assets/logo-apple.png.asset.json';
-import logoCrash from '../assets/logo-crash.png.asset.json';
-import neonPromo from '../assets/neon-promo.png.asset.json';
-import neonDeposit from '../assets/neon-deposit.png.asset.json';
-import neonTelegram from '../assets/neon-telegram.png.asset.json';
-import neonVerify from '../assets/neon-verify.png.asset.json';
-import appleGood from '../assets/apple-good.png.asset.json';
-import appleBad from '../assets/apple-bad.png.asset.json';
+import { dbbetLogoImg as dbbetLogo } from './images';
+import { logoAppleImg as logoApple } from './images';
+import { logoCrashImg as logoCrash } from './images';
+import { neonPromoImg as neonPromo } from './images';
+import { neonDepositImg as neonDeposit } from './images';
+import { neonTelegramImg as neonTelegram } from './images';
+import { neonVerifyImg as neonVerify } from './images';
+import { appleGoodImg as appleGood } from './images';
+import { appleBadImg as appleBad } from './images';
 
 export const REMOTE_IMAGES: string[] = [appleGood.url, appleBad.url];
 

@@ -2,7 +2,7 @@ import React, { useEffect, useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Language } from '../utils/translations';
 import { ShieldCheck, Zap, Flame } from 'lucide-react';
-import dbbetLogo from '../assets/dbbet-logo.jpg.asset.json';
+import { dbbetLogoImg as dbbetLogo } from '../utils/images';
 import { preloadAllImages } from '../utils/preloadImages';
 
 const MotionDiv = motion.div as any;

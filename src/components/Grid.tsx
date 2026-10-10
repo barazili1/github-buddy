@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import GOOD_IMG from '../assets/apple-good.png.asset.json';
-import BAD_IMG from '../assets/apple-bad.png.asset.json';
+import { appleGoodImg as GOOD_IMG } from '../utils/images';
+import { appleBadImg as BAD_IMG } from '../utils/images';
 
 
 import { translations } from '../translations';
