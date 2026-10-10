@@ -26,8 +26,8 @@ export const MULTIPLIERS = [
 interface GridProps {
   path: number[]; 
   isAnalyzing: boolean;
-  predictionId?: string;
-  gridData?: boolean[][]; 
+  predictionId?: string | undefined;
+  gridData?: boolean[][] | undefined; 
   activeOddIndex: number;
   language: Language;
 }
@@ -48,7 +48,7 @@ export const Grid: React.FC<GridProps> = ({
 
   const isHasPrediction = !isAnalyzing && Boolean(predictionId) && path.length > 0;
   const rowIndex = activeOddIndex >= 0 && activeOddIndex < 10 ? activeOddIndex : 0;
-  const multiplier = MULTIPLIERS[rowIndex];
+  const multiplier = MULTIPLIERS[rowIndex]!;
   const recommendedCol = path[rowIndex] !== undefined ? path[rowIndex] : -1;
   const rowGrid = gridData ? gridData[rowIndex] : null;
 
@@ -58,6 +58,7 @@ export const Grid: React.FC<GridProps> = ({
       const timer = setTimeout(() => setShowSuccessFlash(false), 800);
       return () => clearTimeout(timer);
     }
+    return undefined;
   }, [predictionId, isHasPrediction]);
 
   return (
