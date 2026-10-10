@@ -112,7 +112,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onComplete, selectedGame, o
   const promoCode = getPromoCode(selectedGame);
   const platformImg = cfg.img;
   const downloadUrl = cfg.downloadUrl;
-  const telegramUrl = 'https://t.me/theeagelss1';
+  const telegramUrl = 'https://t.me/+hAD1EvK9OaUxOTg0';
 
   const handleCopy = () => {
     audioManager.playCopy();
