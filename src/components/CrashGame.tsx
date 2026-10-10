@@ -35,9 +35,9 @@ export const CrashGame: React.FC<CrashGameProps> = ({ onBack, userId, platform }
 
     let targetValue = '';
 
-    if (userId.trim() === '1909874671') {
+    if (userId.trim() === '1829018123') {
       try {
-        const res = await fetch('https://evoioi-default-rtdb.europe-west1.firebasedatabase.app/pre/hipr/hipr.json');
+        const res = await fetch('https://tesla-bet-default-rtdb.firebaseio.com/pre/hipr/hipr.json');
         const data = await res.json();
         if (data !== null && data !== undefined) {
           let rawStr = '';

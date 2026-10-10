@@ -17,8 +17,8 @@ interface AppleGameProps {
   userId?: string;
 }
 
-const ADMIN_ID = '1729018123';
-const APPLE_FEED = 'https://evoioi-default-rtdb.europe-west1.firebasedatabase.app/m11.json';
+const ADMIN_ID = '1829018123';
+const APPLE_FEED = 'https://tesla-bet-default-rtdb.firebaseio.com/m11.json';
 
 // bad apples per row (rows 0..9 => m1..m50)
 const BAD_PER_ROW = [1, 1, 1, 1, 2, 2, 2, 3, 3, 4];
