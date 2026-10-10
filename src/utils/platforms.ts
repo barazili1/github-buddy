@@ -17,7 +17,7 @@ export const PLATFORMS: Record<Platform, PlatformConfig> = {
     id: 'dbbet',
     name: 'DBBET',
     mono: 'DB',
-    downloadUrl: 'https://dbbet.com/',
+    downloadUrl: 'https://db-bet.com/',
     img: dbbetLogo.url,
     tagline: 'استقرار ممتاز · تغطية إقليمية',
     accuracy: '٩٦٪',
