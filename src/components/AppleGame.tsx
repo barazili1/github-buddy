@@ -4,7 +4,7 @@ import { playSound } from '../services/audio';
 import { GameState, PredictionResult, AccessKey, Language, Platform } from '../types';
 import { ArrowLeft, Zap, RotateCcw, Send, Users, Snowflake } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import appleLogo from '../assets/logo-apple.png.asset.json';
+import { logoAppleImg as appleLogo } from '../utils/images';
 
 const MotionDiv = motion.div as any;
 

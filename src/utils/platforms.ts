@@ -1,5 +1,5 @@
 import { Platform, SelectedGame, ViewState } from '../types';
-import dbbetLogo from '../assets/dbbet-logo.jpg.asset.json';
+import { dbbetLogoImg as dbbetLogo } from './images';
 
 export interface PlatformConfig {
   id: Platform;
