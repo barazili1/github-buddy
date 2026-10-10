@@ -25,7 +25,7 @@ const App: React.FC = () => {
     const newT: any = {};
     for (const key in obj) {
       if (typeof obj[key] === 'string') {
-        newT[key] = obj[key].replace(/1xBet|Linebet|WINWIN|GOOBET|Greenbet/gi, platformName);
+        newT[key] = obj[key].replace(/1xBet|Linebet|WINWIN|GOOBET|DBBET/gi, platformName);
       } else {
         newT[key] = obj[key];
       }
