@@ -2,7 +2,7 @@ import React, { useEffect, useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Language } from '../utils/translations';
 import { ShieldCheck, Zap, Flame } from 'lucide-react';
-import eagleLogo from '../assets/eagle-logo.png';
+import dbbetLogo from '../assets/dbbet-logo.jpg.asset.json';
 import { preloadAllImages } from '../utils/preloadImages';
 
 const MotionDiv = motion.div as any;
@@ -111,9 +111,9 @@ const SplashScreen: React.FC<SplashScreenProps> = ({ onComplete, language = 'en'
 
           <div className="relative w-52 h-52 rounded-[2.5rem] overflow-hidden border border-[rgba(59,130,246,0.4)] bg-[#030712] shadow-[0_0_60px_rgba(59,130,246,0.28)] flex items-center justify-center">
             <img
-              src={eagleLogo}
+              src={dbbetLogo.url}
               className="w-40 h-40 object-contain drop-shadow-[0_0_22px_rgba(59,130,246,0.65)]"
-              alt="EAGLE VIP"
+              alt="DBbet script"
               width={1024}
               height={1024}
             />
@@ -134,9 +134,9 @@ const SplashScreen: React.FC<SplashScreenProps> = ({ onComplete, language = 'en'
             transition={{ delay: 0.3 }}
             className="space-y-2"
           >
-            <h1 className="text-4xl sm:text-5xl font-black tracking-[0.18em] uppercase text-white">
-              EAGLE{' '}
-              <span className="text-[#3B82F6] drop-shadow-[0_0_18px_rgba(59,130,246,0.75)]">VIP</span>
+            <h1 className="text-3xl sm:text-4xl font-black tracking-normal text-white">
+              DBbet{' '}
+              <span className="text-[#3B82F6] drop-shadow-[0_0_18px_rgba(59,130,246,0.75)]">script</span>
             </h1>
             <div className="flex items-center justify-center gap-3">
               <div className="h-[1px] w-10 bg-gradient-to-r from-transparent to-[rgba(59,130,246,0.6)]" />

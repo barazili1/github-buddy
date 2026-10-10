@@ -18,22 +18,26 @@ import {
   X,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Language, Platform } from '../types';
-import { getPlatform } from '../utils/platforms';
+import { Language, Platform, SelectedGame } from '../types';
+import { getPlatform, getPromoCode } from '../utils/platforms';
 import { audioManager } from '../utils/audioManager';
 import condInstall from '../assets/neon-install.png';
 import condTelegram from '../assets/neon-telegram.png';
 import condPromo from '../assets/neon-promo.png';
 import condDeposit from '../assets/neon-deposit.png';
 import condVerify from '../assets/neon-verify.png';
-import eagleLogo from '../assets/eagle-logo.png';
+import dbbetLogo from '../assets/dbbet-logo.jpg.asset.json';
+import appleLogo from '../assets/logo-apple.png';
+import crashLogo from '../assets/logo-crash.png';
+import { Button } from './ui/button';
 
 const MotionDiv = motion.div as any;
 const NEON = '#3B82F6';
 
 interface SettingsViewProps {
   onComplete: (userId: string) => void;
-  onBack: () => void;
+  selectedGame: SelectedGame;
+  onSelectGame: (game: SelectedGame) => void;
   lang: Language;
   t: any;
   platform: Platform;
@@ -96,17 +100,16 @@ const neonBtn =
   'w-full h-14 rounded-2xl bg-gradient-to-l from-[#3B82F6] to-white text-black font-black text-sm uppercase tracking-wider flex items-center justify-center gap-3 transition-all active:scale-[0.98] shadow-[0_10px_30px_rgba(59,130,246,0.30)] hover:brightness-105 group';
 
 
-const SettingsView: React.FC<SettingsViewProps> = ({ onComplete, onBack, lang, t, platform }) => {
+const SettingsView: React.FC<SettingsViewProps> = ({ onComplete, selectedGame, onSelectGame, lang, t, platform }) => {
   const [copied, setCopied] = useState(false);
   const [userId, setUserId] = useState('');
-  const [password, setPassword] = useState('');
-  const [errors, setErrors] = useState<{ userId?: boolean; userIdLength?: boolean; password?: boolean }>({});
+  const [errors, setErrors] = useState<{ userId?: boolean; userIdLength?: boolean }>({});
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [verificationStage, setVerificationStage] = useState<'step1' | 'step2' | 'ready'>('step1');
 
   const cfg = getPlatform(platform);
   const platformName = cfg.name;
-  const promoCode = cfg.promo;
+  const promoCode = getPromoCode(selectedGame);
   const platformImg = cfg.img;
   const downloadUrl = cfg.downloadUrl;
   const telegramUrl = 'https://t.me/theeagelss1';
@@ -130,11 +133,10 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onComplete, onBack, lang, t
     audioManager.playClick();
     const trimmedId = userId.trim();
     const isLengthValid = trimmedId.length >= 10 && trimmedId.length <= 15;
-    const isPasswordValid = password.trim().toUpperCase() === 'A77N77';
-    const newErrors = { userId: !trimmedId, userIdLength: !isLengthValid, password: !isPasswordValid };
+    const newErrors = { userId: !trimmedId, userIdLength: !isLengthValid };
     setErrors(newErrors);
 
-    if (!newErrors.userId && !newErrors.userIdLength && !newErrors.password) {
+    if (!newErrors.userId && !newErrors.userIdLength) {
       setIsModalOpen(true);
       setVerificationStage('step1');
       setTimeout(() => setVerificationStage('step2'), 1500);
@@ -158,13 +160,6 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onComplete, onBack, lang, t
       <div className="relative z-10 flex flex-col px-3 sm:px-6 pt-4 pb-16 max-w-2xl mx-auto w-full">
         {/* Top bar */}
         <div className="flex items-center justify-between mb-5">
-          <button
-            onClick={onBack}
-            className="w-10 h-10 rounded-xl bg-black/60 backdrop-blur-md border border-white/10 flex items-center justify-center text-white/80 hover:border-[rgba(59,130,246,0.5)] hover:text-[#3B82F6] transition-all active:scale-95"
-            title="رجوع"
-          >
-            <ArrowLeft className="w-5 h-5 rotate-180" />
-          </button>
 
           <div className="flex items-center gap-2 px-3.5 py-1.5 bg-[rgba(59,130,246,0.08)] border border-[rgba(59,130,246,0.35)] rounded-full backdrop-blur-sm">
             <div className="w-2 h-2 rounded-full bg-[#3B82F6] animate-pulse shadow-[0_0_10px_#3B82F6]" />
@@ -180,15 +175,15 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onComplete, onBack, lang, t
 
           <div className="relative flex flex-col items-center text-center">
             <img
-              src={eagleLogo}
-              alt="EAGLE VIP"
+              src={dbbetLogo.url}
+              alt="DBbet script"
               width={1024}
               height={1024}
               loading="lazy"
               className="h-24 w-24 object-contain drop-shadow-[0_0_22px_rgba(59,130,246,0.55)]"
             />
             <h1 className="mt-2 text-2xl font-black leading-tight tracking-[0.14em] text-white">
-              EAGLE <span className="text-[#3B82F6]">VIP</span>
+              DBbet <span className="text-primary-brand">script</span>
             </h1>
             <p className="mt-2 max-w-[300px] text-[11px] leading-relaxed text-white/50 sm:text-xs">
               نفّذ الشروط الخمسة بالترتيب من الأعلى للأسفل، ثم أدخل ID حسابك في نهاية الصفحة لتفعيل
@@ -217,14 +212,40 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onComplete, onBack, lang, t
         </div>
 
 
+        <section className="mb-5" aria-label="اختيار اللعبة">
+          <h2 className="mb-3 text-base font-black">اختر اللعبة</h2>
+          <div className="grid grid-cols-2 gap-3" role="group" aria-label="الألعاب">
+            {([
+              { id: 'crash', title: 'الطيارة', image: crashLogo },
+              { id: 'apple', title: 'التفاحة', image: appleLogo },
+            ] as const).map((game) => (
+              <Button
+                key={game.id}
+                variant="ghost"
+                aria-pressed={selectedGame === game.id}
+                onClick={() => {
+                  audioManager.playClick();
+                  setCopied(false);
+                  onSelectGame(game.id);
+                }}
+                className={`h-32 flex-col gap-2 rounded-lg border p-3 text-game-foreground ${selectedGame === game.id ? 'border-primary-brand bg-primary-brand/15 hover:bg-primary-brand/20' : 'border-game-border bg-game-surface hover:bg-primary-brand/10'}`}
+              >
+                <img src={game.image} alt="" className="h-16 w-16 object-contain" />
+                <span className="text-sm font-black">{game.title}</span>
+              </Button>
+            ))}
+          </div>
+          <p className="mt-3 text-center text-sm text-game-foreground">البروموكود: <strong dir="ltr" className="text-primary-brand">{promoCode}</strong></p>
+        </section>
+
         <div className="flex flex-col gap-4">
           {/* 01 */}
           <SectionCard
             number="01"
             label="الشرط الأول"
-            title={t.install_app || 'تثبيت التطبيق الرسمي'}
+            title="التسجيل في DBBET"
             icon={Download}
-            image={condInstall}
+            image={platformImg}
           >
             <div className="flex flex-col gap-4">
               <div className={`flex items-center gap-3 p-3 ${panel}`}>
@@ -232,8 +253,8 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onComplete, onBack, lang, t
                   <img src={platformImg} alt={platformName} className="w-7 h-7 object-contain" />
                 </div>
                 <p className="text-xs sm:text-sm text-white/70 leading-relaxed">
-                  قم بتنزيل وتثبيت تطبيق منصة{' '}
-                  <span className="text-[#3B82F6] font-bold">{platformName}</span> الرسمي لربط الحساب
+                  قم بإنشاء حساب جديد في{' '}
+                  <span className="text-[#3B82F6] font-bold">{platformName}</span> باستخدام بروموكود اللعبة المختارة لربط الحساب
                   مع سيرفر التوقعات.
                 </p>
               </div>
@@ -244,7 +265,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onComplete, onBack, lang, t
                 onClick={() => audioManager.playClick()}
                 className={neonBtn}
               >
-                <span>{t.install_btn || 'تثبيت التطبيق الآن'}</span>
+                <span>التسجيل في DBBET</span>
                 <Download className="w-5 h-5 group-hover:translate-y-0.5 transition-transform" />
               </a>
             </div>
@@ -406,37 +427,6 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onComplete, onBack, lang, t
                 )}
               </div>
 
-              <div>
-                <label className="block text-[10px] text-white/50 mb-1.5 uppercase font-black tracking-[0.2em]">
-                  كلمة المرور
-                </label>
-                <div className="relative">
-                  <div className="absolute inset-y-0 right-0 flex items-center justify-center border-l border-white/10 px-3">
-                    <Lock className={`w-6 h-6 ${password ? 'text-[#3B82F6]' : 'text-white/30'}`} />
-                  </div>
-                  <input
-                    type="text"
-                    value={password}
-                    onChange={(e) => {
-                      setPassword(e.target.value.toUpperCase());
-                      if (errors.password) setErrors((p) => ({ ...p, password: false }));
-                    }}
-                    placeholder="••••••"
-                    className={`w-full bg-black/60 border text-white font-mono text-lg pr-16 pl-4 py-3.5 rounded-2xl focus:outline-none transition-all text-right placeholder:text-white/25 ${
-                      errors.password
-                        ? 'border-red-500/80 focus:border-red-500'
-                        : 'border-white/10 focus:border-[#3B82F6]'
-                    }`}
-                  />
-                </div>
-                {errors.password && (
-                  <p className="text-red-400 text-xs font-bold mt-2 mr-1">
-                    كلمة المرور غير صحيحة.
-                  </p>
-                )}
-              </div>
-
-
               <button onClick={validateAndSubmit} className={neonBtn}>
                 <span>{t.submit_verification || 'تأكيد وتفعيل الحساب'}</span>
                 <ArrowRight className="w-4 h-4 rotate-180" />
@@ -453,7 +443,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onComplete, onBack, lang, t
         <div className="mt-4 flex flex-col items-center gap-1.5 opacity-40">
           <div className="h-px w-10 bg-[rgba(59,130,246,0.4)]" />
           <span className="text-[7.5px] font-black uppercase tracking-[0.3em] text-center text-white/60">
-            تشفير حماية عالي الأمان | EAGLE VIP
+            تشفير حماية عالي الأمان | DBbet script
           </span>
         </div>
       </div>
@@ -479,7 +469,7 @@ const SettingsView: React.FC<SettingsViewProps> = ({ onComplete, onBack, lang, t
                 <div className="flex items-center gap-2">
                   <span className="h-2 w-2 rounded-full bg-[#3B82F6] shadow-[0_0_10px_#3B82F6]" />
                   <span className="text-[10px] font-black uppercase tracking-[0.28em] text-[#3B82F6]">
-                    dragon terminal
+                    DBbet script
                   </span>
                 </div>
                 <button

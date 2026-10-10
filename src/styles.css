@@ -146,6 +146,9 @@
 @theme inline {
   --color-green-500: var(--primary-color);
   --color-primary-brand: var(--primary-color);
+  --color-game-foreground: var(--game-foreground);
+  --color-game-border: var(--game-border);
+  --color-game-surface: var(--game-surface);
   --font-sans: "Chakra Petch", sans-serif;
   --font-display: "Goldman", cursive;
   --font-accent: "Michroma", sans-serif;
@@ -172,6 +175,9 @@
 }
 
 :root {
+  --game-foreground: oklch(1 0 0);
+  --game-border: oklch(1 0 0 / 12%);
+  --game-surface: oklch(1 0 0 / 4%);
   --primary-color: #3b82f6;
   --primary-color-rgb: 59, 130, 246;
   --primary-glow: rgba(var(--primary-color-rgb), 0.55);
