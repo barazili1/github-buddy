@@ -3,7 +3,7 @@ export type ViewState = 'splash' | 'settings' | 'apple_game' | 'crash_game' | 'i
 
 export type SelectedGame = 'apple' | 'crash';
 
-export type Platform = 'dbbet';
+export type Platform = 'melbet';
 
 export type Language = 'en' | 'ar';
 

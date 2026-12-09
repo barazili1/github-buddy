@@ -13,7 +13,7 @@ const App: React.FC = () => {
   const [view, setView] = useState<ViewState>('splash');
   const [lang, setLang] = useState<Language>('ar');
   const [userId, setUserId] = useState<string>('');
-  const selectedPlatform: Platform = 'dbbet';
+  const selectedPlatform: Platform = 'melbet';
   const [selectedGame, setSelectedGame] = useState<SelectedGame>('apple');
   const [isLangMenuOpen, setIsLangMenuOpen] = useState(false);
   const [accessKeyData, setAccessKeyData] = useState<AccessKey | null>(null);
@@ -25,7 +25,7 @@ const App: React.FC = () => {
     const newT: any = {};
     for (const key in obj) {
       if (typeof obj[key] === 'string') {
-        newT[key] = obj[key].replace(/1xBet|Linebet|WINWIN|GOOBET|DBBET/gi, platformName);
+        newT[key] = obj[key].replace(/1xBet|Linebet|WINWIN|GOOBET|DBBET|MELBET/gi, platformName);
       } else {
         newT[key] = obj[key];
       }
@@ -38,9 +38,9 @@ const App: React.FC = () => {
 
   useEffect(() => {
     const root = document.documentElement;
-    root.style.setProperty('--primary-color', '#3b82f6');
-    root.style.setProperty('--primary-color-rgb', '59, 130, 246');
-    root.style.setProperty('--primary-glow', 'rgba(59, 130, 246, 0.55)');
+    root.style.setProperty('--primary-color', '#FACC15');
+    root.style.setProperty('--primary-color-rgb', '250,204,21');
+    root.style.setProperty('--primary-glow', 'rgba(250,204,21, 0.55)');
   }, [selectedPlatform]);
 
   useEffect(() => {

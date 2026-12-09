@@ -1,5 +1,5 @@
 import { Platform, SelectedGame, ViewState } from '../types';
-import { dbbetLogoImg as dbbetLogo } from './images';
+import { melbetLogoImg as melbetLogo } from './images';
 
 export interface PlatformConfig {
   id: Platform;
@@ -13,12 +13,12 @@ export interface PlatformConfig {
 }
 
 export const PLATFORMS: Record<Platform, PlatformConfig> = {
-  dbbet: {
-    id: 'dbbet',
-    name: 'DBBET',
+  melbet: {
+    id: 'melbet',
+    name: 'MELBET',
     mono: 'DB',
-    downloadUrl: 'https://refpa96317.com/L?tag=d_5108633m_11213c_&site=5108633&ad=11213&r=registration',
-    img: dbbetLogo.url,
+    downloadUrl: 'https://refpa3665.com/L?tag=d_5298543m_66335c_&site=5298543&ad=66335',
+    img: melbetLogo.url,
     tagline: 'استقرار ممتاز · تغطية إقليمية',
     accuracy: '٩٦٪',
     latency: '18ms',
@@ -26,10 +26,10 @@ export const PLATFORMS: Record<Platform, PlatformConfig> = {
 };
 
 export const getPlatform = (p: Platform): PlatformConfig =>
-  PLATFORMS[p] ?? PLATFORMS.dbbet;
+  PLATFORMS[p] ?? PLATFORMS.melbet;
 
-export const getPromoCode = (game: SelectedGame): string =>
-  game === 'crash' ? 'B500' : 'BNS15';
+export const getPromoCode = (_game: SelectedGame): string =>
+  'EGY404';
 
 export const getGameView = (game: SelectedGame): ViewState =>
   game === 'crash' ? 'crash_game' : 'apple_game';

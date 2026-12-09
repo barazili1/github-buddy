@@ -1,7 +1,7 @@
 import { PLATFORMS } from './platforms';
 
 // Preload the same hosted image URLs used by the screens.
-import { dbbetLogoImg as dbbetLogo } from './images';
+import { melbetLogoImg as melbetLogo } from './images';
 import { logoAppleImg as logoApple } from './images';
 import { logoCrashImg as logoCrash } from './images';
 import { neonPromoImg as neonPromo } from './images';
@@ -14,7 +14,7 @@ import { appleBadImg as appleBad } from './images';
 export const REMOTE_IMAGES: string[] = [appleGood.url, appleBad.url];
 
 export const ALL_IMAGES: string[] = [...new Set([
-  dbbetLogo.url,
+  melbetLogo.url,
   logoApple.url,
   logoCrash.url,
   neonPromo.url,
