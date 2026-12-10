@@ -13,3 +13,4 @@
 - Use one platform configuration and a shared logo asset pointer for site branding and registration; this avoids inconsistent identity across screens.
 
 - Bundle screen images as local files exported from one images module and preload those same URLs; the site is also deployed outside Lovable (Vercel), where Lovable asset URLs do not resolve.
+- On Vercel builds (VERCEL env set) vite.config.ts uses the nitro 'vercel' preset; the default Cloudflare output leaves Vercel without static images.
